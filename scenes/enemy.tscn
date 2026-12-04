@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://oyw5gbvnknsp"]
+
+[ext_resource type="Script" uid="uid://73yn5sh2term" path="res://scripts/enemy.gd" id="1_4ra3w"]
+[ext_resource type="Texture2D" uid="uid://ceasjyrejrjum" path="res://brackeys_platformer_assets/sprites/slime_purple.png" id="1_md0e3"]
+[ext_resource type="PackedScene" uid="uid://b8e3eyp0ft0ao" path="res://scenes/killzone.tscn" id="2_4ra3w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5uy6h"]
+atlas = ExtResource("1_md0e3")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4w8v"]
+atlas = ExtResource("1_md0e3")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwavj"]
+atlas = ExtResource("1_md0e3")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nenq2"]
+atlas = ExtResource("1_md0e3")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wtp68"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5uy6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4w8v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwavj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nenq2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2pj7l"]
+size = Vector2(10, 14)
+
+[node name="Enemy" type="Node2D" unique_id=191827805]
+script = ExtResource("1_4ra3w")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=825958730]
+position = Vector2(-2, 0)
+sprite_frames = SubResource("SpriteFrames_wtp68")
+autoplay = "default"
+frame_progress = 0.34780893
+
+[node name="Killzone" parent="." unique_id=968758818 instance=ExtResource("2_4ra3w")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=378064667]
+position = Vector2(-2, 5)
+shape = SubResource("RectangleShape2D_2pj7l")
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=686610121]
+position = Vector2(-2, 6)
+target_position = Vector2(10, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=954522087]
+position = Vector2(-2, 6)
+target_position = Vector2(-10, 0)
